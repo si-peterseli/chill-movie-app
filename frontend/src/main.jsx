@@ -10,6 +10,9 @@ import LoginPage from './pages/LoginPage.jsx'
 import RegisterPage from './pages/RegisterPage.jsx'
 import MyList from './pages/MyList.jsx';
 
+import AdminDashboardPage from './admin/pages/AdminDashboardPage.jsx';
+import AdminMoviesPage from './admin/pages/AdminMoviesPage.jsx';
+
 createRoot(document.getElementById('root')).render(
   <StrictMode>
     <Provider store={store}>
@@ -19,6 +22,8 @@ createRoot(document.getElementById('root')).render(
           <Route path='login' element={<LoginPage />} />
           <Route path='register' element={<RegisterPage />} />
           <Route path='mylist' element={<MyList />} />
+          <Route path='admin-dashboard' element={<AdminDashboardPage />} />
+          <Route path='admin-film' element={<AdminMoviesPage />} />
         </Routes>
       </BrowserRouter>
     </Provider>
