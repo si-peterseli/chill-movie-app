@@ -63,6 +63,7 @@ export default function AuthForm({
   mode,
   onSubmit,
   isLoading = false,
+  notice = '',
   serverError = '',
   fieldErrors = {}
  }) {
@@ -187,6 +188,15 @@ export default function AuthForm({
         </span>
         {isRegister && <NavLink to="#" className='text-white'>Lupa kata sandi?</NavLink>}
       </div>
+
+      {notice && (
+        <p
+          role="status"
+          className="w-full mt-4 text-center text-body-small-medium max-sm:text-caption-2-medium text-green-400"
+        >
+          {notice}
+        </p>
+      )}
 
       {serverError && (
         <p

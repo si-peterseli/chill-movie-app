@@ -1,0 +1,1 @@
+export const getHomePathByRole = (role) => (role === 'admin' ? '/admin' : '/');
