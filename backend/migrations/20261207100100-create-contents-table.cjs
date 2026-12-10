@@ -68,6 +68,11 @@ module.exports = {
         allowNull: false,
         defaultValue: false,
       },
+      view_count: {
+        type: Sequelize.INTEGER.UNSIGNED,
+        allowNull: false,
+        defaultValue: 0
+      },
       created_at: {
         type: Sequelize.DATE,
         allowNull: false,

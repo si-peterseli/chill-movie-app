@@ -60,7 +60,12 @@ const Content = sequelize.define('Content', {
     type: DataTypes.BOOLEAN,
     allowNull: false,
     defaultValue: false
-  }
+  },
+  view_count: {
+    type: DataTypes.INTEGER.UNSIGNED,
+    allowNull: false,
+    defaultValue: 0
+  },
 }, {
   tableName: 'contents',
   underscored: true,
