@@ -1,6 +1,6 @@
 import sequelize from '../config/database.js';
 import Content from '../models/content.model.js';
-import Episode from '../models/episode.model.js'; // import ini juga mendaftarkan relasi
+import Episode from '../models/episode.model.js';
 import ApiError from '../utils/ApiError.js';
 
 const CONTENT_FIELDS = [
@@ -19,14 +19,41 @@ export const pick = (data = {}, fields) =>
     fields.filter((f) => data[f] !== undefined).map((f) => [f, data[f]])
   );
 
-export const getAllMovies = async (filters = {}) => {
+const DEFAULT_LIMIT = 10;
+const MAX_LIMIT = 100;
+
+// Nilai kosong, negatif, atau bukan angka diganti nilai default
+const toPositiveInt = (value, fallback) => {
+  const number = Number(value);
+  return Number.isSafeInteger(number) && number > 0 ? number : fallback;
+};
+
+export const getAllMovies = async (query = {}) => {
+  const page = toPositiveInt(query.page, 1);
+  const limit = Math.min(toPositiveInt(query.limit, DEFAULT_LIMIT), MAX_LIMIT);
+
   const where = {};
-  if (filters.type) where.type = filters.type;
-  if (filters.is_premium !== undefined) {
-    where.is_premium = filters.is_premium === 'true';
+  if (query.type) where.type = query.type;
+  if (query.is_premium !== undefined) {
+    where.is_premium = query.is_premium === 'true';
   }
 
-  return Content.findAll({ where, order: [['createdAt', 'DESC']] });
+  const { rows, count } = await Content.findAndCountAll({
+    where,
+    order: [['createdAt', 'DESC'], ['id', 'DESC']],
+    limit,
+    offset: (page - 1) * limit,
+  });
+
+  return {
+    movies: rows,
+    pagination: {
+      page,
+      limit,
+      totalItems: count,
+      totalPages: Math.ceil(count / limit),
+    },
+  };
 };
 
 export const getMovieById = async (id) => {
