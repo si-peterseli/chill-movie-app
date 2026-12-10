@@ -12,6 +12,7 @@ import MyList from './pages/MyList.jsx';
 
 import AdminDashboardPage from './admin/pages/AdminDashboardPage.jsx';
 import AdminMoviesPage from './admin/pages/AdminMoviesPage.jsx';
+import AdminContentFormPage from './admin/pages/AdminContentFormPage.jsx';
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
@@ -24,6 +25,7 @@ createRoot(document.getElementById('root')).render(
           <Route path='mylist' element={<MyList />} />
           <Route path='admin-dashboard' element={<AdminDashboardPage />} />
           <Route path='admin-film' element={<AdminMoviesPage />} />
+          <Route path='admin-content-form' element={<AdminContentFormPage />} />
         </Routes>
       </BrowserRouter>
     </Provider>
