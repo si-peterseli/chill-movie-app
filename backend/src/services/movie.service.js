@@ -1,3 +1,4 @@
+import { Op } from 'sequelize';
 import sequelize from '../config/database.js';
 import Content from '../models/content.model.js';
 import Episode from '../models/episode.model.js';
@@ -36,6 +37,12 @@ export const getAllMovies = async (query = {}) => {
   if (query.type) where.type = query.type;
   if (query.is_premium !== undefined) {
     where.is_premium = query.is_premium === 'true';
+  }
+
+  if (typeof query.search === 'string' && query.search.trim()) {
+    // Escape % dan _ agar dicari sebagai teks biasa
+    const term = query.search.trim().replace(/[\\%_]/g, '\\$&');
+    where.title = { [Op.like]: `%${term}%` };
   }
 
   const { rows, count } = await Content.findAndCountAll({
